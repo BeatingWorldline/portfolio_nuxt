@@ -1,13 +1,5 @@
-import { defineEventHandler, readBody } from 'h3'
-
-interface Message {
-  id: string
-  content: string
-  createdAt: string
-  ip: string
-}
-
-let messages: Message[] = []
+import { defineEventHandler } from 'h3'
+import { messages } from '../../../utils/db'
 
 export default defineEventHandler(() => {
   return {

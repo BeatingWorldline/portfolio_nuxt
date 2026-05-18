@@ -1124,7 +1124,22 @@ const plugins = [
   _LNhjgO5CgIE_Jv6NaTvc1slBn95uRLa9CadTGZRULM
 ];
 
-const assets = {};
+const assets = {
+  "/index.mjs": {
+    "type": "text/javascript; charset=utf-8",
+    "etag": "\"123d1-lsGszGHS3Kt+7UnKbjlbzPcjlyY\"",
+    "mtime": "2026-05-18T06:31:20.264Z",
+    "size": 74705,
+    "path": "index.mjs"
+  },
+  "/index.mjs.map": {
+    "type": "application/json",
+    "etag": "\"458d6-vitq3kk1+ges6DR/X/IpFp9eZoI\"",
+    "mtime": "2026-05-18T06:31:20.264Z",
+    "size": 284886,
+    "path": "index.mjs.map"
+  }
+};
 
 function readAsset (id) {
   const serverDir = dirname$1(fileURLToPath(globalThis._importMeta_.url));
@@ -1539,7 +1554,8 @@ const errorDev = /*#__PURE__*/Object.freeze({
   template: template$1
 });
 
-let messages = [];
+const messages = [];
+
 const index_get = defineEventHandler(() => {
   return {
     success: true,
@@ -1574,6 +1590,7 @@ const index_post = defineEventHandler(async (event) => {
     createdAt: (/* @__PURE__ */ new Date()).toISOString(),
     ip
   };
+  messages.push(newMessage);
   return {
     success: true,
     data: newMessage

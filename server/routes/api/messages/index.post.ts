@@ -1,13 +1,5 @@
 import { defineEventHandler, readBody, getRequestIP } from 'h3'
-
-interface Message {
-  id: string
-  content: string
-  createdAt: string
-  ip: string
-}
-
-let messages: Message[] = []
+import { messages, type Message } from '../../../utils/db'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)

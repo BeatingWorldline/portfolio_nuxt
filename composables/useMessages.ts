@@ -5,11 +5,11 @@ export interface Message {
   ip: string
 }
 
-export function useMessages() {
-  const messages = ref<Message[]>([])
-  const loading = ref(false)
-  const error = ref('')
+const messages = ref<Message[]>([])
+const loading = ref(false)
+const error = ref('')
 
+export function useMessages() {
   const fetchMessages = async () => {
     loading.value = true
     error.value = ''
