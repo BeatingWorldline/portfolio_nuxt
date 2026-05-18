@@ -9,4 +9,12 @@ export default defineNuxtConfig({
       autoprefixer: {},
     },
   },
+  nitro: {
+    storage: {
+      db: {
+        driver: 'fs',
+        base: './.data/db'
+      }
+    }
+  }
 })

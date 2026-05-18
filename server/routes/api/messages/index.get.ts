@@ -1,9 +1,10 @@
 import { defineEventHandler } from 'h3'
-import { messages } from '../../../utils/db'
 
-export default defineEventHandler(() => {
+export default defineEventHandler(async () => {
+  const messages: any = await useStorage('db').getItem('messages') || []
+
   return {
     success: true,
-    data: messages.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    data: messages.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   }
 })

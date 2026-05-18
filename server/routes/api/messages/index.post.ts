@@ -1,5 +1,4 @@
 import { defineEventHandler, readBody, getRequestIP } from 'h3'
-import { messages, type Message } from '../../../utils/db'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
@@ -21,14 +20,19 @@ export default defineEventHandler(async (event) => {
 
   const ip = getRequestIP(event) || 'unknown'
   
-  const newMessage: Message = {
+  const newMessage = {
     id: Date.now().toString(),
     content,
     createdAt: new Date().toISOString(),
     ip
   }
   
+  const storage = useStorage('db')
+  const messages: any = await storage.getItem('messages') || []
+  
   messages.push(newMessage)
+  
+  await storage.setItem('messages', messages)
   
   return {
     success: true,
